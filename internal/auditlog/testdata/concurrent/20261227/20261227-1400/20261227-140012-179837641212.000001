@@ -1,0 +1,13 @@
+---Ab12Cd34---A--
+[27/Dec/2026:14:00:12 +0000] 179837641212.000001 203.0.113.50 33000 192.0.2.10 443
+---Ab12Cd34---B--
+POST /account/profile HTTP/1.1
+Host: www.example.com
+
+---Ab12Cd34---F--
+HTTP/1.1 200
+
+---Ab12Cd34---H--
+ModSecurity: Warning. Matched "Operator `Rx' with parameter `[\"'`]' against variable `ARGS:bio' (Value: `I'm a developer' ) [file "/etc/nginx/crs/rules/REQUEST-942-APPLICATION-ATTACK-SQLI.conf"] [line "1024"] [id "942110"] [rev ""] [msg "SQL Injection Attack: Common Injection Testing Detected"] [data "Matched Data: ' found within ARGS:bio: I'm a developer"] [severity "4"] [ver "OWASP_CRS/4.9.0"] [tag "attack-sqli"] [hostname "192.0.2.10"] [uri "/account/profile"] [unique_id "179837641212.000001"]
+
+---Ab12Cd34---Z--

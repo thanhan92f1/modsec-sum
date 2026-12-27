@@ -1,0 +1,15 @@
+--aaaa0001-A--
+[27/Dec/2026:15:00:00 +0000] TRUNC1 203.0.113.60 1000 192.0.2.10 443
+--aaaa0001-B--
+GET /first HTTP/1.1
+Host: www.example.com
+
+--bbbb0002-A--
+[27/Dec/2026:15:00:05 +0000] TRUNC2 203.0.113.61 1001 192.0.2.10 443
+--bbbb0002-B--
+GET /second HTTP/1.1
+Host: www.example.com
+
+--cccc0003-H--
+Message: Warning. orphan [id "999999"] [msg "orphan section"]
+--bbbb0002-Z--

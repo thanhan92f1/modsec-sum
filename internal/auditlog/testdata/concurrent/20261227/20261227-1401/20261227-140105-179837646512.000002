@@ -1,0 +1,26 @@
+{
+  "transaction": {
+    "client_ip": "203.0.113.51",
+    "time_stamp": "Sun Dec 27 14:01:05 2026",
+    "unique_id": "179837646512.000002",
+    "request": {
+      "method": "POST",
+      "uri": "/account/profile",
+      "headers": { "Host": "www.example.com" }
+    },
+    "response": { "http_code": 200 },
+    "producer": { "secrules_engine": "Enabled" },
+    "messages": [
+      {
+        "message": "SQL Injection Attack: Common Injection Testing Detected",
+        "details": {
+          "match": "Matched \"Operator `Rx' with parameter `[\\\"'`]' against variable `ARGS:bio' (Value: `it's fine' )",
+          "ruleId": "942110",
+          "data": "Matched Data: ' found within ARGS:bio: it's fine",
+          "severity": "4",
+          "tags": ["attack-sqli"]
+        }
+      }
+    ]
+  }
+}
