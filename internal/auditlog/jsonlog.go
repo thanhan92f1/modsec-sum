@@ -164,9 +164,10 @@ func (s *jsonSplitter) feed(data []byte, onObject func([]byte) error, onOversize
 		case s.esc:
 			s.esc = false
 		case s.inStr:
-			if c == '\\' {
+			switch c {
+			case '\\':
 				s.esc = true
-			} else if c == '"' {
+			case '"':
 				s.inStr = false
 			}
 		case c == '"':

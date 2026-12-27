@@ -30,6 +30,7 @@ jobs:
       - name: go vet
         run: go vet ./...
       - name: go test
+        shell: bash
         run: go test -race -count=1 -coverprofile=coverage.out ./...
       - name: coverage
         if: matrix.os == 'ubuntu-latest' && matrix.go == 'stable'

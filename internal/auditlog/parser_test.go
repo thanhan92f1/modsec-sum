@@ -271,11 +271,11 @@ func TestNotAnAuditLog(t *testing.T) {
 
 func TestRequestPathAndAnonymize(t *testing.T) {
 	cases := map[string]string{
-		"/a/b?c=d":                    "/a/b",
-		"/a#frag":                     "/a",
-		"":                            "/",
-		"http://www.example.com/x?y":  "/x",
-		"https://www.example.com":     "/",
+		"/a/b?c=d":                     "/a/b",
+		"/a#frag":                      "/a",
+		"":                             "/",
+		"http://www.example.com/x?y":   "/x",
+		"https://www.example.com":      "/",
 		"/q?redirect=http://evil.test": "/q",
 	}
 	for in, want := range cases {
