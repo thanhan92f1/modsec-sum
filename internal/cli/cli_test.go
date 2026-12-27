@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/csv"
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -246,5 +247,20 @@ func TestFilterUnits(t *testing.T) {
 	_ = l.Set("a, b,,c")
 	if l.String() != "a,b,c" {
 		t.Errorf("listFlag = %q", l.String())
+	}
+}
+
+// TestReadmeExclusionExample keeps the README example in sync with the code.
+func TestReadmeExclusionExample(t *testing.T) {
+	readme, err := os.ReadFile(filepath.Join("..", "..", "README.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, _, code := runT(t, "", "exclusions", "--min-ips", "2", "--min-hits", "2", "--quiet", fixture("concurrent"))
+	if code != 0 {
+		t.Fatalf("exit %d", code)
+	}
+	if !strings.Contains(strings.ReplaceAll(string(readme), "\r\n", "\n"), "```\n"+out+"```\n") {
+		t.Errorf("README example is out of date; current output:\n%s", out)
 	}
 }
