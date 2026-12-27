@@ -1,0 +1,5 @@
+/dist/
+/modsec-sum
+/modsec-sum.exe
+*.test
+*.out
